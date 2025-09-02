@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy - Flashcard Generator</title>
+    <link rel="stylesheet" href="styles.css">`
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>
+                AI Study Buddy
+                <span class="sdg-badge">SDG 4: Quality Education</span>
+            </h1>
+            <p>Transform your study notes into interactive flashcards instantly!</p>
+     </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <h2>Paste Your Study Notes</h2>
+                <textarea 
+                    id="studyNotes" 
+                    placeholder="Paste your study notes here... The AI will analyze your text and create quiz questions automatically!&#10;&#10;Example:&#10;'Photosynthesis is the process by which plants convert sunlight, carbon dioxide, and water into glucose and oxygen. The process occurs in chloroplasts and involves two main stages: light-dependent reactions and the Calvin cycle.'"
+                ></textarea>
+                <button class="generate-btn" onclick="generateFlashcards()">
+                    Generate AI Flashcards
+                </button>
+            </section>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI is analyzing your notes and creating personalized flashcards...</p>
+            </div>
+
+            <section id="flashcardsSection" class="flashcards-container">
+                <h2> Your AI-Generated Flashcards</h2>
+                <div class="controls">
+                    <button class="control-btn" onclick="flipAllCards()">Flip All Cards</button>
+                    <button class="control-btn" onclick="resetCards()">Reset All</button>
+                    <button class="control-btn save" onclick="saveFlashcards()"> Save to Database</button>
+                </div>
+                <div id="flashcardsContainer"></div>
+
+        </section>
+
+        <section id="savedSection" class="saved-flashcards" style="display: none;">
+            <h3>Saved Flashcard Sets</h3>
+            <div id="savedContainer"></div>
+        </section>
+        </main>
+    </div>
+
+        <div class="subscription-plans">
+            <h4>Choose Your Plan:</h4>
+            <ul>
+                <li>
+                  <strong>Basic:</strong> Free – Limited flashcards, standard AI processing.
+                </li>
+                <li>
+                    <strong>Pro:</strong> $4.99/month – Unlimited flashcards, priority AI, save sets.
+                    <button class="subscribe-btn">Subscribe Pro</button>
+                </li>
+                <li>
+                    <strong>Ultimate:</strong> $9.99/month – All Pro features + early access to new tools.
+                    <button class="subscribe-btn">Subscribe Ultimate</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
